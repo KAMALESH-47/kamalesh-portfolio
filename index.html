@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamalesh S — Java Full Stack & AI Developer</title>
+  <meta name="description" content="Portfolio of Kamalesh S — B.Tech IT student, Java Full Stack Developer, and AI Web Developer building intelligent, scalable web applications." />
+  <meta name="keywords" content="Kamalesh S, Java Full Stack Developer, Web Developer, AI Developer, Portfolio, B.Tech IT, Coimbatore, HCET" />
+  <meta name="author" content="Kamalesh S" />
+  <meta property="og:title" content="Kamalesh S — Full Stack & AI Developer" />
+  <meta property="og:description" content="Building AI-powered and Full-Stack Web Applications that solve real-world problems." />
+  <meta property="og:image" content="assets/avatar.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Boxicons -->
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
+
+  <!-- Devicons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     CUSTOM CURSOR
+══════════════════════════════════════════ -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ══════════════════════════════════════════
+     LOADING SCREEN
+══════════════════════════════════════════ -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">KS.</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-text">Initializing Experience...</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="scrollToSection('hero')" role="button" tabindex="0">KS.</div>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#hero" onclick="navClick(event,'hero')">Home</a></li>
+      <li><a href="#about" onclick="navClick(event,'about')">About</a></li>
+      <li><a href="#education" onclick="navClick(event,'education')">Education</a></li>
+      <li><a href="#skills" onclick="navClick(event,'skills')">Skills</a></li>
+      <li><a href="#projects" onclick="navClick(event,'projects')">Projects</a></li>
+      <li><a href="#certifications" onclick="navClick(event,'certifications')">Certs</a></li>
+      <li><a href="#services" onclick="navClick(event,'services')">Services</a></li>
+      <li><a href="#contact" onclick="navClick(event,'contact')">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle Theme (T)">🌙</button>
+      <button class="btn-resume" onclick="downloadResume()" id="nav-resume-btn" aria-label="Download Resume">
+        <i class="bx bx-download"></i> Resume
+      </button>
+      <button id="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#hero"          onclick="mobileNav('hero')">🏠 Home</a>
+  <a href="#about"         onclick="mobileNav('about')">👨 About</a>
+  <a href="#education"     onclick="mobileNav('education')">🎓 Education</a>
+  <a href="#skills"        onclick="mobileNav('skills')">💻 Skills</a>
+  <a href="#projects"      onclick="mobileNav('projects')">🚀 Projects</a>
+  <a href="#certifications" onclick="mobileNav('certifications')">📜 Certifications</a>
+  <a href="#services"      onclick="mobileNav('services')">⚙️ Services</a>
+  <a href="#coding"        onclick="mobileNav('coding')">🏆 Coding Profiles</a>
+  <a href="#contact"       onclick="mobileNav('contact')">📞 Contact</a>
+  <button class="btn-resume mobile-resume" onclick="downloadResume()">
+    <i class="bx bx-download"></i> Download Resume
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero" aria-label="Hero section">
+  <!-- Background -->
+  <div class="hero-bg">
+    <img src="assets/hero-bg.png" alt="" class="hero-bg-img" aria-hidden="true" />
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left: Text Content -->
+      <div class="hero-content">
+        <div class="hero-badge" role="status">
+          <span class="badge-dot"></span>
+          Available for Internship Opportunities
+        </div>
+
+        <h1 class="hero-name">
+          Hi, I'm<br/>
+          <span class="gradient-text" id="typed-name">Kamalesh S</span>
+        </h1>
+
+        <div class="hero-role-wrap" aria-live="polite" aria-label="Current role">
+          <div class="hero-roles">
+            <span class="hero-role">☕ Java Full Stack Developer</span>
+            <span class="hero-role">🎓 B.Tech IT Student</span>
+            <span class="hero-role">🤖 AI &amp; Web Developer</span>
+          </div>
+        </div>
+
+        <p class="hero-tagline">
+          Building <strong>AI-powered</strong> and <strong>Full-Stack Web Applications</strong> that solve real-world problems — one line of code at a time.
+        </p>
+
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="scrollToSection('projects')" id="view-work-btn">
+            <i class="bx bx-rocket"></i> View My Work
+          </button>
+          <button class="btn-outline" onclick="scrollToSection('contact')" id="hire-btn">
+            <i class="bx bx-envelope"></i> Hire Me
+          </button>
+          <button class="btn-ghost" onclick="downloadResume()" id="hero-resume-btn">
+            <i class="bx bx-download"></i> Resume
+          </button>
+        </div>
+
+        <div class="hero-socials">
+          <a class="social-pill" href="https://github.com/KAMALESH-47" target="_blank" rel="noopener noreferrer" id="hero-github-link">
+            <i class="bx bxl-github"></i> GitHub
+          </a>
+          <a class="social-pill" href="https://www.linkedin.com/in/kamalesh-s" target="_blank" rel="noopener noreferrer" id="hero-linkedin-link">
+            <i class="bx bxl-linkedin"></i> LinkedIn
+          </a>
+          <a class="social-pill" href="mailto:kamaleshsaravanan2006@gmail.com" id="hero-email-link">
+            <i class="bx bx-envelope"></i> Email
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Visual -->
+      <div class="hero-visual">
+        <!-- Avatar -->
+        <div class="avatar-container">
+          <div class="avatar-glow" aria-hidden="true"></div>
+          <div class="avatar-ring" aria-hidden="true"></div>
+          <img
+            src="assets/avatar.png"
+            alt="Kamalesh S — Developer Portrait"
+            class="avatar-img"
+            id="hero-avatar"
+            onerror="this.style.display='none';document.getElementById('avatar-fb').style.display='flex'"
+          />
+          <div class="avatar-fb" id="avatar-fb" aria-hidden="true">👨‍💻</div>
+          <!-- Floating badges -->
+          <div class="float-badge badge-java" aria-hidden="true">
+            <i class="devicon-java-plain colored"></i> Java
+          </div>
+          <div class="float-badge badge-py" aria-hidden="true">
+            <i class="devicon-python-plain colored"></i> Python
+          </div>
+          <div class="float-badge badge-ai" aria-hidden="true">
+            🤖 AI/ML
+          </div>
+          <div class="float-badge badge-mysql" aria-hidden="true">
+            <i class="devicon-mysql-plain colored"></i> MySQL
+          </div>
+        </div>
+
+        <!-- Stats Bento -->
+        <div class="hero-bento">
+          <div class="bento-card bento-cgpa">
+            <div class="bento-num gradient-text">8.1</div>
+            <div class="bento-label">CGPA Score</div>
+            <div class="bento-sub">Top Performer</div>
+          </div>
+          <div class="bento-card bento-projects">
+            <div class="bento-num gradient-text">2+</div>
+            <div class="bento-label">Projects</div>
+            <div class="bento-sub">Built & Deployed</div>
+          </div>
+          <div class="bento-card bento-certs">
+            <div class="bento-num gradient-text">5</div>
+            <div class="bento-label">Certifications</div>
+            <div class="bento-sub">NPTEL & More</div>
+          </div>
+          <div class="bento-card bento-langs">
+            <div class="bento-lang-icons">
+              <i class="devicon-java-plain colored" title="Java"></i>
+              <i class="devicon-python-plain colored" title="Python"></i>
+              <i class="devicon-html5-plain colored" title="HTML5"></i>
+              <i class="devicon-css3-plain colored" title="CSS3"></i>
+              <i class="devicon-mysql-plain colored" title="MySQL"></i>
+            </div>
+            <div class="bento-label">Tech Stack</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════ -->
+<section id="about" aria-label="About Kamalesh">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Passionate <span class="gradient-text">Developer</span></h2>
+      <p class="section-desc">A driven IT student with a love for building intelligent, impactful web applications.</p>
+    </div>
+
+    <!-- Bento About Grid -->
+    <div class="about-bento reveal">
+
+      <!-- Bio Card (large) -->
+      <div class="about-cell about-bio-card">
+        <div class="about-bio-avatar">
+          <img src="assets/avatar.png" alt="Kamalesh S" class="about-avatar-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="about-avatar-fb" style="display:none">👨‍💻</div>
+        </div>
+        <div class="about-bio-text">
+          <h3>Kamalesh S</h3>
+          <p class="about-tagline-text">B.Tech IT @ HCET Coimbatore</p>
+          <p class="about-bio-para">I enjoy developing web applications and solving real-world problems using Java, Python, and modern web technologies. Passionate about AI-based solutions and continuously improving my technical skills.</p>
+          <p class="about-bio-para">Currently seeking <strong style="color:var(--accent)">internship opportunities</strong> where I can contribute, learn, and grow as a software developer.</p>
+        </div>
+      </div>
+
+      <!-- Location Card -->
+      <div class="about-cell about-location-card">
+        <div class="cell-icon">📍</div>
+        <div class="cell-title">Location</div>
+        <div class="cell-value">Coimbatore</div>
+        <div class="cell-sub">Tamil Nadu, India</div>
+      </div>
+
+      <!-- CGPA Card -->
+      <div class="about-cell about-cgpa-card">
+        <div class="cell-icon">⭐</div>
+        <div class="cell-title">CGPA</div>
+        <div class="cell-num gradient-text">8.1</div>
+        <div class="cell-sub">B.Tech IT</div>
+      </div>
+
+      <!-- Status Card -->
+      <div class="about-cell about-status-card">
+        <div class="status-dot-large"></div>
+        <div class="cell-title">Status</div>
+        <div class="cell-value">Open to Work</div>
+        <div class="cell-sub">Internships & Freelance</div>
+      </div>
+
+      <!-- Languages Card -->
+      <div class="about-cell about-langs-card">
+        <div class="cell-icon">🌐</div>
+        <div class="cell-title">Languages</div>
+        <div class="lang-row"><span class="lang-flag">🇮🇳</span><span>Tamil — Native</span></div>
+        <div class="lang-row"><span class="lang-flag">🇬🇧</span><span>English — Professional</span></div>
+      </div>
+
+      <!-- Highlights Card -->
+      <div class="about-cell about-highlights-card">
+        <div class="cell-icon">🎯</div>
+        <div class="cell-title">Interests</div>
+        <div class="interest-chips">
+          <span class="i-chip">🤖 Artificial Intelligence</span>
+          <span class="i-chip">☕ Java Dev</span>
+          <span class="i-chip">🌐 Web Apps</span>
+          <span class="i-chip">🐍 Python</span>
+          <span class="i-chip">📊 Data Science</span>
+          <span class="i-chip">🔐 Cyber Security</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     EDUCATION
+══════════════════════════════════════════ -->
+<section id="education" aria-label="Education history">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Education</div>
+      <h2 class="section-title">Academic <span class="gradient-text">Journey</span></h2>
+      <p class="section-desc">Building a strong foundation in Information Technology.</p>
+    </div>
+
+    <div class="edu-timeline">
+
+      <div class="edu-item reveal">
+        <div class="edu-dot-wrap">
+          <div class="edu-dot">🎓</div>
+          <div class="edu-line"></div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-header">
+            <div>
+              <div class="edu-institution">Hindusthan College of Engineering and Technology</div>
+              <div class="edu-degree">B.Tech — Information Technology</div>
+            </div>
+            <span class="edu-year-badge">2023 – 2027</span>
+          </div>
+          <div class="edu-divider"></div>
+          <div class="edu-scores">
+            <div class="edu-score-chip">
+              <i class="bx bx-star" style="color:#ffd60a"></i>
+              CGPA: <strong>8.1 / 10</strong>
+            </div>
+            <div class="edu-score-chip">
+              <i class="bx bx-map-pin" style="color:var(--accent)"></i>
+              Coimbatore, India
+            </div>
+            <div class="edu-score-chip">
+              <i class="bx bx-check-circle" style="color:#34c759"></i>
+              Currently Pursuing
+            </div>
+          </div>
+          <div class="edu-tech-row">
+            <i class="devicon-java-plain colored" title="Java"></i>
+            <i class="devicon-python-plain colored" title="Python"></i>
+            <i class="devicon-html5-plain colored" title="HTML5"></i>
+            <i class="devicon-mysql-plain colored" title="MySQL"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div class="edu-dot-wrap">
+          <div class="edu-dot">📚</div>
+          <div class="edu-line"></div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-header">
+            <div>
+              <div class="edu-institution">Government Higher Secondary School, Vellithiruppur</div>
+              <div class="edu-degree">Higher Secondary Certificate (HSC) — Science</div>
+            </div>
+            <span class="edu-year-badge">2022 – 2023</span>
+          </div>
+          <div class="edu-divider"></div>
+          <div class="edu-scores">
+            <div class="edu-score-chip">
+              <i class="bx bx-trophy" style="color:#ffd60a"></i>
+              Score: <strong>80%</strong>
+            </div>
+            <div class="edu-score-chip">
+              <i class="bx bx-check-circle" style="color:#34c759"></i>
+              Completed
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div class="edu-dot-wrap">
+          <div class="edu-dot">🏫</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-header">
+            <div>
+              <div class="edu-institution">Secondary Education (SSLC)</div>
+              <div class="edu-degree">Secondary School Leaving Certificate</div>
+            </div>
+            <span class="edu-year-badge">2020 – 2021</span>
+          </div>
+          <div class="edu-divider"></div>
+          <div class="edu-scores">
+            <div class="edu-score-chip">
+              <i class="bx bx-check-circle" style="color:#34c759"></i>
+              Result: <strong>All Passed</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SKILLS
+══════════════════════════════════════════ -->
+<section id="skills" aria-label="Technical skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Technical Skills</div>
+      <h2 class="section-title">My Tech <span class="gradient-text">Arsenal</span></h2>
+      <p class="section-desc">Technologies I use to bring ideas to life.</p>
+    </div>
+
+    <!-- Devicon Tech Grid -->
+    <div class="tech-icon-grid reveal">
+      <div class="tech-icon-card" data-tech="Java">
+        <i class="devicon-java-plain colored"></i>
+        <span>Java</span>
+      </div>
+      <div class="tech-icon-card" data-tech="Python">
+        <i class="devicon-python-plain colored"></i>
+        <span>Python</span>
+      </div>
+      <div class="tech-icon-card" data-tech="HTML5">
+        <i class="devicon-html5-plain colored"></i>
+        <span>HTML5</span>
+      </div>
+      <div class="tech-icon-card" data-tech="CSS3">
+        <i class="devicon-css3-plain colored"></i>
+        <span>CSS3</span>
+      </div>
+      <div class="tech-icon-card" data-tech="JavaScript">
+        <i class="devicon-javascript-plain colored"></i>
+        <span>JavaScript</span>
+      </div>
+      <div class="tech-icon-card" data-tech="MySQL">
+        <i class="devicon-mysql-plain colored"></i>
+        <span>MySQL</span>
+      </div>
+      <div class="tech-icon-card" data-tech="Git">
+        <i class="devicon-git-plain colored"></i>
+        <span>Git</span>
+      </div>
+      <div class="tech-icon-card" data-tech="GitHub">
+        <i class="devicon-github-original"></i>
+        <span>GitHub</span>
+      </div>
+      <div class="tech-icon-card" data-tech="Eclipse">
+        <i class="devicon-eclipse-plain colored"></i>
+        <span>Eclipse</span>
+      </div>
+      <div class="tech-icon-card" data-tech="VS Code">
+        <i class="devicon-vscode-plain colored"></i>
+        <span>VS Code</span>
+      </div>
+      <div class="tech-icon-card" data-tech="Linux">
+        <i class="devicon-linux-plain colored"></i>
+        <span>Linux</span>
+      </div>
+      <div class="tech-icon-card" data-tech="AI/ML">
+        <span style="font-size:2rem">🤖</span>
+        <span>AI / ML</span>
+      </div>
+    </div>
+
+    <!-- Skill Progress Bars -->
+    <div class="skills-bars-grid">
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title"><i class="devicon-java-plain colored"></i> Programming</div>
+        <div class="skill-bar-list">
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name"><i class="devicon-java-plain colored"></i> Java</span><span class="si-pct">85%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="85" style="--clr:#f89820"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name"><i class="devicon-python-plain colored"></i> Python</span><span class="si-pct">78%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="78" style="--clr:#3572A5"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title"><i class="devicon-html5-plain colored"></i> Frontend</div>
+        <div class="skill-bar-list">
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name"><i class="devicon-html5-plain colored"></i> HTML5</span><span class="si-pct">92%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="92" style="--clr:#e34f26"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name"><i class="devicon-css3-plain colored"></i> CSS3</span><span class="si-pct">84%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="84" style="--clr:#1572B6"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name"><i class="devicon-javascript-plain colored"></i> JavaScript</span><span class="si-pct">72%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="72" style="--clr:#F7DF1E"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title"><i class="devicon-mysql-plain colored"></i> Database &amp; Tools</div>
+        <div class="skill-bar-list">
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name"><i class="devicon-mysql-plain colored"></i> MySQL</span><span class="si-pct">76%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="76" style="--clr:#00758f"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name"><i class="devicon-vscode-plain colored"></i> VS Code</span><span class="si-pct">88%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="88" style="--clr:#007ACC"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name"><i class="devicon-git-plain colored"></i> Git</span><span class="si-pct">70%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="70" style="--clr:#F05032"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title">🤖 AI &amp; Soft Skills</div>
+        <div class="skill-bar-list">
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name">🧠 AI Concepts</span><span class="si-pct">70%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="70" style="--clr:#a855f7"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name">💬 Communication</span><span class="si-pct">90%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="90" style="--clr:#34c759"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="si-header"><span class="si-name">🎯 Problem Solving</span><span class="si-pct">85%</span></div>
+            <div class="si-track"><div class="si-fill" data-pct="85" style="--clr:#ff9f0a"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROJECTS
+══════════════════════════════════════════ -->
+<section id="projects" aria-label="Portfolio projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">Things I've <span class="gradient-text">Built</span></h2>
+      <p class="section-desc">Real applications solving real problems.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: AI Tourism (Featured) -->
+      <article class="project-card project-featured reveal" id="proj-tourism">
+        <div class="project-img-wrap">
+          <img src="assets/project-tourism.png" alt="AI-Based Smart Tourism Platform" class="project-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="project-img-fb" style="display:none">✈️</div>
+          <div class="project-img-overlay">
+            <div class="overlay-tags">
+              <span class="otag">Featured Project</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tech-row">
+            <i class="devicon-java-plain colored" title="Java"></i>
+            <i class="devicon-python-plain colored" title="Python"></i>
+            <i class="devicon-html5-plain colored" title="HTML"></i>
+            <i class="devicon-css3-plain colored" title="CSS"></i>
+            <i class="devicon-mysql-plain colored" title="MySQL"></i>
+            <span class="tech-extra">+ AI/ML</span>
+          </div>
+          <h3 class="project-title">AI-Based Smart Tourism Platform</h3>
+          <p class="project-desc">An AI-powered tourism platform providing personalized travel recommendations, smart itinerary planning, route optimization, and real-time location-based guidance to enhance travel experiences.</p>
+          <ul class="project-features">
+            <li>🧠 Personalized AI Recommendations</li>
+            <li>🗺️ Route Optimization Engine</li>
+            <li>📅 Smart Trip Planning</li>
+            <li>📍 Real-time Location Guidance</li>
+            <li>🌐 Multi-destination Support</li>
+          </ul>
+          <div class="project-footer">
+            <a class="proj-btn proj-btn-primary" href="https://github.com/KAMALESH-47" target="_blank" rel="noopener">
+              <i class="bx bxl-github"></i> Source Code
+            </a>
+            <a class="proj-btn proj-btn-ghost" href="https://github.com/KAMALESH-47" target="_blank" rel="noopener">
+              <i class="bx bx-link-external"></i> Live Demo
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: E-Commerce -->
+      <article class="project-card reveal" id="proj-ecom">
+        <div class="project-img-wrap">
+          <img src="assets/project-ecommerce.png" alt="Men's Fashion E-Commerce Website" class="project-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="project-img-fb" style="display:none">🛍️</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tech-row">
+            <i class="devicon-html5-plain colored" title="HTML"></i>
+            <i class="devicon-css3-plain colored" title="CSS"></i>
+            <i class="devicon-java-plain colored" title="Java"></i>
+            <i class="devicon-mysql-plain colored" title="MySQL"></i>
+          </div>
+          <h3 class="project-title">Men's Fashion E-Commerce</h3>
+          <p class="project-desc">A responsive men's fashion e-commerce website with user authentication, product catalog, shopping cart, search and filtering, and complete order management.</p>
+          <ul class="project-features">
+            <li>🔐 User Authentication</li>
+            <li>🛒 Shopping Cart & Checkout</li>
+            <li>🔍 Product Search & Filter</li>
+            <li>📦 Order Management</li>
+          </ul>
+          <div class="project-footer">
+            <a class="proj-btn proj-btn-primary" href="https://github.com/KAMALESH-47" target="_blank" rel="noopener">
+              <i class="bx bxl-github"></i> Source Code
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3: Portfolio -->
+      <article class="project-card reveal" id="proj-portfolio">
+        <div class="project-img-wrap">
+          <img src="assets/project-portfolio.png" alt="Personal Portfolio Website" class="project-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="project-img-fb" style="display:none">🎨</div>
+          <div class="project-img-overlay">
+            <div class="overlay-tags"><span class="otag" style="background:var(--accent)">⭐ You're Here!</span></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tech-row">
+            <i class="devicon-html5-plain colored" title="HTML"></i>
+            <i class="devicon-css3-plain colored" title="CSS"></i>
+            <i class="devicon-javascript-plain colored" title="JavaScript"></i>
+          </div>
+          <h3 class="project-title">Personal Portfolio Website</h3>
+          <p class="project-desc">Apple-inspired premium portfolio with dark/light mode, glassmorphism, particle animations, 3D tilt effects, and full responsiveness. Built with pure HTML, CSS &amp; JS.</p>
+          <ul class="project-features">
+            <li>🌙 Dark / Light Mode</li>
+            <li>✨ Glassmorphism + Bento Grid</li>
+            <li>🌊 Particle Canvas Animation</li>
+            <li>📱 Fully Responsive</li>
+          </ul>
+          <div class="project-footer">
+            <span class="proj-btn proj-btn-primary" style="cursor:default;opacity:0.7">
+              <i class="bx bx-check"></i> This Site!
+            </span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CERTIFICATIONS
+══════════════════════════════════════════ -->
+<section id="certifications" aria-label="Certifications">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Certifications</div>
+      <h2 class="section-title">Verified <span class="gradient-text">Learning</span></h2>
+      <p class="section-desc">Recognized credentials from top platforms and institutions.</p>
+    </div>
+
+    <div class="cert-grid">
+
+      <div class="cert-card reveal" id="cert-cloud">
+        <div class="cert-issuer-logo nptel">NPTEL</div>
+        <div class="cert-icon-wrap">☁️</div>
+        <div class="cert-name">Cloud Computing</div>
+        <div class="cert-meta">
+          <span class="cert-platform nptel-tag">📘 NPTEL</span>
+          <span class="cert-status">✅ Completed</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" id="cert-cyber">
+        <div class="cert-issuer-logo nptel">NPTEL</div>
+        <div class="cert-icon-wrap">🔐</div>
+        <div class="cert-name">Cyber Security &amp; Privacy</div>
+        <div class="cert-meta">
+          <span class="cert-platform nptel-tag">📘 NPTEL</span>
+          <span class="cert-status">✅ Completed</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" id="cert-ai">
+        <div class="cert-issuer-logo coursera">Coursera</div>
+        <div class="cert-icon-wrap">🤖</div>
+        <div class="cert-name">Introduction to AI</div>
+        <div class="cert-meta">
+          <span class="cert-platform coursera-tag">🎓 Coursera</span>
+          <span class="cert-status">✅ Completed</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" id="cert-python">
+        <div class="cert-issuer-logo nptel">NPTEL</div>
+        <div class="cert-icon-wrap">🐍</div>
+        <div class="cert-name">Python for Data Science</div>
+        <div class="cert-meta">
+          <span class="cert-platform nptel-tag">📘 NPTEL</span>
+          <span class="cert-status">✅ Completed</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" id="cert-genai">
+        <div class="cert-issuer-logo infosys">Infosys</div>
+        <div class="cert-icon-wrap">✨</div>
+        <div class="cert-name">Generative AI for All</div>
+        <div class="cert-meta">
+          <span class="cert-platform infosys-tag">🟠 Infosys Springboard</span>
+          <span class="cert-status">✅ Completed</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════ -->
+<section id="services" aria-label="Services offered">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Services</div>
+      <h2 class="section-title">What I <span class="gradient-text">Offer</span></h2>
+      <p class="section-desc">Specialized development services tailored to your needs.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal" id="svc-web">
+        <div class="service-glow"></div>
+        <div class="service-icon-wrap">
+          <i class="devicon-html5-plain colored"></i>
+          <i class="devicon-css3-plain colored"></i>
+          <i class="devicon-javascript-plain colored"></i>
+        </div>
+        <h3 class="service-title">Web Development</h3>
+        <p class="service-desc">Building beautiful, responsive web interfaces with clean semantic code, smooth animations, and excellent UX using the latest frontend technologies.</p>
+        <div class="service-tags-row">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span>
+        </div>
+      </div>
+
+      <div class="service-card service-card-featured reveal" id="svc-java">
+        <div class="service-glow"></div>
+        <div class="featured-badge">⭐ Core Skill</div>
+        <div class="service-icon-wrap">
+          <i class="devicon-java-plain colored"></i>
+          <i class="devicon-mysql-plain colored"></i>
+        </div>
+        <h3 class="service-title">Java Development</h3>
+        <p class="service-desc">Developing robust backend systems, enterprise-grade applications, and full-stack Java solutions with clean OOP architecture, design patterns, and best practices.</p>
+        <div class="service-tags-row">
+          <span>Java</span><span>OOP</span><span>MySQL</span><span>Backend</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" id="svc-ai">
+        <div class="service-glow"></div>
+        <div class="service-icon-wrap">
+          <i class="devicon-python-plain colored"></i>
+          <span style="font-size:2rem">🤖</span>
+        </div>
+        <h3 class="service-title">AI-Powered Projects</h3>
+        <p class="service-desc">Integrating AI and machine learning capabilities into web applications to create intelligent, data-driven solutions that adapt and improve with usage.</p>
+        <div class="service-tags-row">
+          <span>Python</span><span>AI/ML</span><span>Data Science</span><span>APIs</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CODING PROFILES
+══════════════════════════════════════════ -->
+<section id="coding" aria-label="Online coding profiles">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Coding Profiles</div>
+      <h2 class="section-title">Find Me <span class="gradient-text">Online</span></h2>
+      <p class="section-desc">Sharpening problem-solving skills on top coding platforms.</p>
+    </div>
+
+    <div class="coding-grid">
+
+      <a class="coding-card reveal" href="https://github.com/KAMALESH-47" target="_blank" rel="noopener" id="cc-github">
+        <div class="cc-logo"><i class="bx bxl-github"></i></div>
+        <div class="cc-name">GitHub</div>
+        <div class="cc-handle">@KAMALESH-47</div>
+        <div class="cc-desc">Repositories &amp; Open Source Contributions</div>
+        <div class="cc-arrow"><i class="bx bx-right-arrow-alt"></i></div>
+      </a>
+
+      <a class="coding-card reveal" href="https://www.linkedin.com/in/kamalesh-s" target="_blank" rel="noopener" id="cc-linkedin">
+        <div class="cc-logo" style="color:#0A66C2"><i class="bx bxl-linkedin"></i></div>
+        <div class="cc-name">LinkedIn</div>
+        <div class="cc-handle">kamalesh-s</div>
+        <div class="cc-desc">Professional Network &amp; Career Profile</div>
+        <div class="cc-arrow"><i class="bx bx-right-arrow-alt"></i></div>
+      </a>
+
+      <a class="coding-card reveal" href="https://leetcode.com" target="_blank" rel="noopener" id="cc-leetcode">
+        <div class="cc-logo" style="color:#ffa116">🧡</div>
+        <div class="cc-name">LeetCode</div>
+        <div class="cc-handle">Kamalesh-S</div>
+        <div class="cc-desc">DSA, Algorithms &amp; Problem Solving</div>
+        <div class="cc-arrow"><i class="bx bx-right-arrow-alt"></i></div>
+      </a>
+
+      <a class="coding-card reveal" href="https://hackerrank.com" target="_blank" rel="noopener" id="cc-hackerrank">
+        <div class="cc-logo" style="color:#00ea64">💚</div>
+        <div class="cc-name">HackerRank</div>
+        <div class="cc-handle">Kamalesh-S</div>
+        <div class="cc-desc">Coding Challenges &amp; Skill Certifications</div>
+        <div class="cc-arrow"><i class="bx bx-right-arrow-alt"></i></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════ -->
+<section id="contact" aria-label="Contact Kamalesh">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+      <p class="section-desc">Open for internships, collaborations, and interesting projects. Let's build something amazing!</p>
+    </div>
+
+    <div class="contact-layout">
+
+      <!-- Info Side -->
+      <div class="contact-left reveal">
+        <div class="contact-intro">
+          <h3>Get In Touch 👋</h3>
+          <p>Whether you have an opportunity, a project idea, or just want to say hi — my inbox is always open!</p>
+        </div>
+
+        <div class="contact-cards">
+          <a class="cinfo-card" href="mailto:kamaleshsaravanan2006@gmail.com" id="ci-email">
+            <div class="cinfo-icon" style="background:linear-gradient(135deg,#ff375f,#ff6b6b)">📧</div>
+            <div>
+              <div class="cinfo-label">Email</div>
+              <div class="cinfo-val">kamaleshsaravanan2006@gmail.com</div>
+            </div>
+          </a>
+          <a class="cinfo-card" href="tel:+918122351545" id="ci-phone">
+            <div class="cinfo-icon" style="background:linear-gradient(135deg,#34c759,#30d158)">📱</div>
+            <div>
+              <div class="cinfo-label">Phone</div>
+              <div class="cinfo-val">+91 8122351545</div>
+            </div>
+          </a>
+          <div class="cinfo-card" id="ci-location">
+            <div class="cinfo-icon" style="background:linear-gradient(135deg,#ff9f0a,#ffb340)">📍</div>
+            <div>
+              <div class="cinfo-label">Location</div>
+              <div class="cinfo-val">Coimbatore, Tamil Nadu, India</div>
+            </div>
+          </div>
+          <a class="cinfo-card" href="https://github.com/KAMALESH-47" target="_blank" rel="noopener" id="ci-github">
+            <div class="cinfo-icon" style="background:linear-gradient(135deg,#333,#555)">
+              <i class="bx bxl-github" style="color:#fff;font-size:1.1rem"></i>
+            </div>
+            <div>
+              <div class="cinfo-label">GitHub</div>
+              <div class="cinfo-val">github.com/KAMALESH-47</div>
+            </div>
+          </a>
+          <a class="cinfo-card" href="https://www.linkedin.com/in/kamalesh-s" target="_blank" rel="noopener" id="ci-linkedin">
+            <div class="cinfo-icon" style="background:linear-gradient(135deg,#0A66C2,#1d7ed9)">
+              <i class="bx bxl-linkedin" style="color:#fff;font-size:1.1rem"></i>
+            </div>
+            <div>
+              <div class="cinfo-label">LinkedIn</div>
+              <div class="cinfo-val">linkedin.com/in/kamalesh-s</div>
+            </div>
+          </a>
+        </div>
+
+        <button class="btn-primary btn-download-full" onclick="downloadResume()" id="download-full-resume">
+          <i class="bx bx-download"></i> Download Full Resume
+        </button>
+      </div>
+
+      <!-- Form Side -->
+      <div class="contact-right reveal">
+        <div class="contact-form-card">
+          <div class="cform-header">
+            <h3>Send a Message 💬</h3>
+            <p>I typically reply within 24 hours.</p>
+          </div>
+
+          <form id="contact-form" novalidate onsubmit="handleFormSubmit(event)">
+            <div class="form-row-2">
+              <div class="fgroup">
+                <label class="flabel" for="f-name">Full Name *</label>
+                <input class="finput" type="text" id="f-name" name="name" placeholder="John Doe" required autocomplete="name" />
+                <span class="ferr" id="err-name"></span>
+              </div>
+              <div class="fgroup">
+                <label class="flabel" for="f-email">Email *</label>
+                <input class="finput" type="email" id="f-email" name="email" placeholder="john@example.com" required autocomplete="email" />
+                <span class="ferr" id="err-email"></span>
+              </div>
+            </div>
+
+            <div class="fgroup">
+              <label class="flabel" for="f-subject">Subject *</label>
+              <input class="finput" type="text" id="f-subject" name="subject" placeholder="Internship Opportunity / Project Collaboration" required />
+              <span class="ferr" id="err-subject"></span>
+            </div>
+
+            <div class="fgroup">
+              <label class="flabel" for="f-message">Message *</label>
+              <textarea class="finput ftextarea" id="f-message" name="message" placeholder="Hi Kamalesh! I'd love to connect about..." required></textarea>
+              <span class="ferr" id="err-message"></span>
+            </div>
+
+            <button type="submit" class="btn-submit-form" id="form-submit-btn">
+              <i class="bx bx-send"></i>
+              <span id="btn-label">Send Message</span>
+            </button>
+
+            <div class="form-success-msg" id="form-success" role="status">
+              <span>🎉</span>
+              <div>
+                <strong>Message Sent Successfully!</strong>
+                <p>Thank you! I'll get back to you within 24 hours.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Kamalesh S.</div>
+        <p class="footer-tagline">Java Full Stack Developer &amp; AI Enthusiast</p>
+        <div class="footer-tech-icons">
+          <i class="devicon-java-plain colored" title="Java"></i>
+          <i class="devicon-python-plain colored" title="Python"></i>
+          <i class="devicon-html5-plain colored" title="HTML5"></i>
+          <i class="devicon-css3-plain colored" title="CSS3"></i>
+          <i class="devicon-mysql-plain colored" title="MySQL"></i>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <div class="footer-col-title">Navigation</div>
+        <a onclick="scrollToSection('hero')">Home</a>
+        <a onclick="scrollToSection('about')">About</a>
+        <a onclick="scrollToSection('skills')">Skills</a>
+        <a onclick="scrollToSection('projects')">Projects</a>
+        <a onclick="scrollToSection('contact')">Contact</a>
+      </div>
+
+      <div class="footer-links-col">
+        <div class="footer-col-title">Connect</div>
+        <a href="https://github.com/KAMALESH-47" target="_blank" rel="noopener"><i class="bx bxl-github"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/kamalesh-s" target="_blank" rel="noopener"><i class="bx bxl-linkedin"></i> LinkedIn</a>
+        <a href="mailto:kamaleshsaravanan2006@gmail.com"><i class="bx bx-envelope"></i> Email</a>
+        <a href="tel:+918122351545"><i class="bx bx-phone"></i> Phone</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Kamalesh S. All rights reserved.</span>
+      <span class="footer-love">Made with <span class="heart-pulse">❤️</span> in Coimbatore</span>
+      <span>Powered by HTML + CSS + JS</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" aria-label="Scroll back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bx bx-chevrons-up"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
